@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": 1524298,
+      "name": "Аксу",
+      "latitude": 52.04023,
+      "longitude": 76.92748,
+      "elevation": 123.0,
+      "feature_code": "PPLA2",
+      "country_code": "KZ",
+      "admin1_id": 1520239,
+      "timezone": "Asia/Almaty",
+      "population": 44808,
+      "country_id": 1522867,
+      "country": "Казахстан",
+      "admin1": "Pavlodarskaya Oblast’"
+    },
+    {
+      "id": 1525462,
+      "name": "Аксу",
+      "latitude": 42.42193,
+      "longitude": 69.82709,
+      "elevation": 614.0,
+      "feature_code": "PPLA2",
+      "country_code": "KZ",
+      "admin1_id": 1524787,
+      "timezone": "Asia/Almaty",
+      "population": 26115,
+      "country_id": 1522867,
+      "country": "Казахстан",
+      "admin1": "Туркестанская область"
+    },
+    {
+      "id": 1526271,
+      "name": "Аксу",
+      "latitude": 52.44422,
+      "longitude": 71.95761,
+      "elevation": 278.0,
+      "feature_code": "PPL",
+      "country_code": "KZ",
+      "admin1_id": 1518003,
+      "timezone": "Asia/Almaty",
+      "population": 8543,
+      "country_id": 1522867,
+      "country": "Казахстан",
+      "admin1": "Акмолинская область"
+    },
+    {
+      "id": 1526660,
+      "name": "Аксу",
+      "latitude": 45.61097,
+      "longitude": 79.46267,
+      "elevation": 506.0,
+      "feature_code": "PPL",
+      "country_code": "KZ",
+      "admin1_id": 12510144,
+      "timezone": "Asia/Almaty",
+      "country_id": 1522867,
+      "country": "Казахстан",
+      "admin1": "Жетысуская область"
+    }
+  ],
+  "generationtime_ms": 1.7139912
+}
