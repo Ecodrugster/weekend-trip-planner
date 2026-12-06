@@ -10,6 +10,7 @@ export const FORECAST_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 export const HISTORY_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const FORECAST_CACHE_PREFIX = 'weekend:forecast:v1:';
+const WEEK_CACHE_PREFIX = 'weekend:week7:v1:';
 const HISTORY_CACHE_PREFIX = 'weekend:history:v1:';
 const GEOCODING_BASE_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const ARCHIVE_BASE_URL = 'https://archive-api.open-meteo.com/v1/archive';
@@ -272,5 +273,52 @@ export async function getHistoricalNorm(place, dates, { signal } = {}) {
     return { days, fromCache: false };
   } catch (err) {
     wrapNetworkError(err, 'Не удалось загрузить данные за прошлый год');
+  }
+}
+
+/**
+ * On-demand 7-day forecast for a single place (used when user switches SVG chart to 7-day mode).
+ * Backed by a 30-minute localStorage cache.
+ */
+export async function getSevenDayForecast(place, todayISO, { signal } = {}) {
+  if (!place || !todayISO) {
+    return { days: [], fromCache: false };
+  }
+
+  const [y, m, d] = String(todayISO).split('-').map(Number);
+  const dates = Array.from({ length: 7 }, (_, i) => {
+    const dt = new Date(Date.UTC(y, m - 1, d + i));
+    const yy = String(dt.getUTCFullYear()).padStart(4, '0');
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getUTCDate()).padStart(2, '0');
+    return `${yy}-${mm}-${dd}`;
+  });
+
+  const startISO = dates[0];
+  const endISO = dates[dates.length - 1];
+  const cacheKey = `${WEEK_CACHE_PREFIX}${placeKey(place)}:${startISO}:${endISO}`;
+
+  const cached = readCache(cacheKey, FORECAST_CACHE_TTL_MS);
+  if (cached && Array.isArray(cached.days)) {
+    return { days: cached.days, fromCache: true };
+  }
+
+  const url = buildForecastUrl([place], startISO, endISO);
+  if (!url) {
+    return { days: [], fromCache: false };
+  }
+
+  try {
+    const res = await fetch(url, { signal });
+    if (!res.ok) {
+      throw await parseErrorResponse(res, 'Не удалось загрузить 7-дневный прогноз');
+    }
+    const json = await res.json();
+    const [loc] = normalizeResponse(json);
+    const days = toDays(loc, dates);
+    writeCache(cacheKey, { days });
+    return { days, fromCache: false };
+  } catch (err) {
+    wrapNetworkError(err, 'Не удалось загрузить 7-дневный прогноз');
   }
 }
