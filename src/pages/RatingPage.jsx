@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { getForecast } from '../api/meteo.js';
@@ -69,6 +69,7 @@ export default function RatingPage() {
   const [error, setError] = useState('');
   const [meta, setMeta] = useState({ fromCache: false, fetchedAt: null });
   const [reloadNonce, setReloadNonce] = useState(0);
+  const forceNextFetchRef = useRef(false);
   const [copyMessage, setCopyMessage] = useState('');
 
   // Stable key that changes ONLY when the set of places or weekend dates changes.
@@ -89,6 +90,8 @@ export default function RatingPage() {
 
     const controller = new AbortController();
     let active = true;
+    const force = forceNextFetchRef.current;
+    forceNextFetchRef.current = false;
 
     async function load() {
       setLoading(true);
@@ -96,7 +99,7 @@ export default function RatingPage() {
       try {
         const res = await getForecast(activePlaces, weekendDates, {
           signal: controller.signal,
-          force: reloadNonce > 0,
+          force,
         });
         if (!active) return;
         setDaysByKey(res.daysByKey);
@@ -217,7 +220,10 @@ export default function RatingPage() {
                 type="button"
                 className="btn btn-ghost"
                 disabled={loading}
-                onClick={() => setReloadNonce((n) => n + 1)}
+                onClick={() => {
+                  forceNextFetchRef.current = true;
+                  setReloadNonce((n) => n + 1);
+                }}
                 title="Запросить свежий прогноз в обход кеша"
               >
                 Обновить
@@ -319,7 +325,10 @@ export default function RatingPage() {
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                onClick={() => setReloadNonce((n) => n + 1)}
+                onClick={() => {
+                  forceNextFetchRef.current = true;
+                  setReloadNonce((n) => n + 1);
+                }}
               >
                 Повторить
               </button>
