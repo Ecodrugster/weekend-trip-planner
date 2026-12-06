@@ -100,9 +100,14 @@ export default function PlaceDetailPage() {
   const isInMyPlaces = places.some((p) => placeKey(p) === decodedKey);
   const canAdd = !isInMyPlaces && places.length < MAX_PLACES;
 
-  const [days, setDays] = useState(() =>
-    Array.isArray(location.state?.days) ? location.state.days : []
-  );
+  const preloadedDays = useMemo(() => {
+    const passed = location.state?.days;
+    if (!Array.isArray(passed) || passed.length === 0) return null;
+    const passedDates = passed.map((d) => d.date).join(',');
+    return passedDates === weekendDates.join(',') ? passed : null;
+  }, [location.state, weekendDates]);
+
+  const [days, setDays] = useState(() => preloadedDays ?? []);
   const [forecastLoading, setForecastLoading] = useState(false);
   const [forecastError, setForecastError] = useState('');
 
@@ -119,9 +124,25 @@ export default function PlaceDetailPage() {
 
   const datesSignature = weekendDates.join(',');
 
-  // Load weekend forecast (hits 30-min cache if already loaded on /)
+  // Reset per-place view state when navigating between different /place/:key routes
+  useEffect(() => {
+    setChartMode('weekend');
+    setWeekDays([]);
+    setWeekError('');
+    setHistoricalDays([]);
+    setHistError('');
+  }, [decodedKey]);
+
+  // Load weekend forecast (reuses router state if available, otherwise hits 30-min cache with 0 requests)
   useEffect(() => {
     if (!resolvedPlace) return undefined;
+
+    if (preloadedDays) {
+      setDays(preloadedDays);
+      setForecastError('');
+      setForecastLoading(false);
+      return undefined;
+    }
 
     const controller = new AbortController();
     let active = true;
@@ -152,7 +173,7 @@ export default function PlaceDetailPage() {
       active = false;
       controller.abort();
     };
-  }, [resolvedPlace, datesSignature, isInMyPlaces]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [resolvedPlace, datesSignature, isInMyPlaces, preloadedDays]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Load last year's historical norm (Advanced level)
   useEffect(() => {
