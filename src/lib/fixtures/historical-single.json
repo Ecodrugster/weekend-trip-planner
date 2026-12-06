@@ -1,0 +1,23 @@
+{
+  "latitude": 42.28471,
+  "longitude": 69.5754,
+  "generationtime_ms": 0.11873245239257812,
+  "utc_offset_seconds": 18000,
+  "timezone": "Asia/Almaty",
+  "timezone_abbreviation": "GMT+5",
+  "elevation": 507.0,
+  "daily_units": {
+    "time": "iso8601",
+    "temperature_2m_max": "°C",
+    "precipitation_sum": "mm",
+    "sunshine_duration": "s",
+    "wind_speed_10m_max": "km/h"
+  },
+  "daily": {
+    "time": ["2025-04-12", "2025-04-13"],
+    "temperature_2m_max": [29.2, 28.2],
+    "precipitation_sum": [0.0, 0.7],
+    "sunshine_duration": [40014.1, 20726.56],
+    "wind_speed_10m_max": [12.1, 26.3]
+  }
+}

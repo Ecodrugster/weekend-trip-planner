@@ -1,0 +1,4 @@
+{
+  "reason": "Parameter 'start_date' is out of allowed range from 2026-09-04 to 2026-12-21",
+  "error": true
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "latitude": 42.28471,
+    "longitude": 69.5754,
+    "generationtime_ms": 0.0826120376586914,
+    "utc_offset_seconds": 18000,
+    "timezone": "Asia/Almaty",
+    "timezone_abbreviation": "GMT+5",
+    "elevation": 507.0,
+    "daily_units": {
+      "time": "iso8601",
+      "temperature_2m_max": "°C",
+      "precipitation_probability_max": "%",
+      "sunshine_duration": "s",
+      "wind_speed_10m_max": "km/h"
+    },
+    "daily": {
+      "time": ["2026-12-12", "2026-12-13"],
+      "temperature_2m_max": [9.7, 4.1],
+      "precipitation_probability_max": [6, 10],
+      "sunshine_duration": [22481.44, 0.0],
+      "wind_speed_10m_max": [16.9, 13.8]
+    }
+  },
+  {
+    "latitude": 43.198593,
+    "longitude": 77.104485,
+    "generationtime_ms": 0.056862831115722656,
+    "utc_offset_seconds": 18000,
+    "timezone": "Asia/Almaty",
+    "timezone_abbreviation": "GMT+5",
+    "elevation": 1702.0,
+    "location_id": 1,
+    "daily_units": {
+      "time": "iso8601",
+      "temperature_2m_max": "°C",
+      "precipitation_probability_max": "%",
+      "sunshine_duration": "s",
+      "wind_speed_10m_max": "km/h"
+    },
+    "daily": {
+      "time": ["2026-12-12", "2026-12-13"],
+      "temperature_2m_max": [2.7, -1.5],
+      "precipitation_probability_max": [28, 10],
+      "sunshine_duration": [31243.82, 24260.6],
+      "wind_speed_10m_max": [10.2, 9.6]
+    }
+  }
+]
